@@ -1,0 +1,17 @@
+services:
+  ccp4:
+    build: 
+      context: .
+      network: host
+    #image: coot
+    environment:
+      - DISPLAY=$DISPLAY
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix
+      - ./data:/opt/data
+      - ./projects:/root/CCP4I2_PROJECTS
+    network_mode: host
+    dns:
+      - 1.1.1.1
+      - 8.8.8.8
+
